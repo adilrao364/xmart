@@ -1,0 +1,27 @@
+export default {
+  light: {
+    PRIMARY: '#4AB7B6',
+    SECONDRY: '#FDAA5D',
+    BACKGROUND: '#FFFFFF',
+    GRAY: '#FDFDFE',
+    DARK_GRAY: '#EFF1F3',
+    LIGHT_GRAY: '#f9fafb',
+    TEXT_HEADING: '#303733',
+    RED: '#EA7173',
+    YELLOW: '#FFA902',
+    ICON_COLOR: 'rgba(0,0,0,.4)',
+    WHITE: '#FFFFFF',
+    BLACK: '#000000',
+  },
+  dark: {
+    PRIMARY: '#4AB7B6',
+    SECONDRY: '#FDAA5D',
+    BACKGROUND: '#000000',
+    GRAY: 'rgba(255,255,255,0.4)',
+    DARK_GRAY: 'rgba(255,255,255,0.2)',
+    TEXT_HEADING: 'rgba(255,255,255,.7)',
+    RED: '#EA7173',
+    YELLOW: '#FFA902',
+    ICON_COLOR: 'rgba(255,255,255,.35)',
+  },
+};
