@@ -3,7 +3,18 @@ import React from 'react';
 import {MinusCircle, PlusCircle, Trash2} from 'lucide-react-native';
 import Colors from '../../constants/Colors';
 
-const CartItem = () => {
+interface CardItemProps {
+  item: {
+    id: Number;
+    name: String;
+    imgPath: any;
+    price: any;
+    rating: any;
+    sale: String;
+  };
+}
+
+const CartItem: React.FC<CardItemProps> = ({item}) => {
   return (
     <View
       style={{
@@ -20,26 +31,28 @@ const CartItem = () => {
         shadowOpacity: 0.37,
         shadowRadius: 7.49,
       }}>
-      <View
-        style={{
-          position: 'absolute',
-          top: 5,
-          left: 5,
-          zIndex: 9999,
-          backgroundColor: Colors['light']?.SECONDRY,
-          paddingHorizontal: 4,
-          paddingVertical: 1,
-          borderRadius: 3,
-        }}>
-        <Text
+      {item?.sale !== '' && (
+        <View
           style={{
-            fontWeight: '500',
-            color: Colors['light']?.WHITE,
-            fontSize: 11,
+            position: 'absolute',
+            top: 5,
+            left: 5,
+            zIndex: 9999,
+            backgroundColor: Colors['light']?.SECONDRY,
+            paddingHorizontal: 4,
+            paddingVertical: 1,
+            borderRadius: 3,
           }}>
-          25% OFF
-        </Text>
-      </View>
+          <Text
+            style={{
+              fontWeight: '500',
+              color: Colors['light']?.WHITE,
+              fontSize: 11,
+            }}>
+            {item?.sale}% OFF
+          </Text>
+        </View>
+      )}
       <View
         style={{
           width: 110,
@@ -50,7 +63,7 @@ const CartItem = () => {
           alignItems: 'center',
         }}>
         <Image
-          source={require('../../assets/1.png')}
+          source={item?.imgPath}
           style={{height: 110, width: 100}}
           resizeMode="contain"
         />
@@ -71,7 +84,7 @@ const CartItem = () => {
                 fontSize: 15,
                 letterSpacing: 0.3,
               }}>
-              Fried Chips
+              {item?.name}
             </Text>
             <Text
               style={{
@@ -81,7 +94,7 @@ const CartItem = () => {
                 letterSpacing: 0.3,
                 marginTop: 4,
               }}>
-              $12
+              ${item?.price}
             </Text>
           </View>
           <Trash2 size={22} color="#f87171" />

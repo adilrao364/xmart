@@ -8,6 +8,7 @@ import {
   StyleSheet,
   Text,
   TextInput,
+  TouchableOpacity,
   View,
 } from 'react-native';
 import React from 'react';
@@ -34,6 +35,9 @@ const Home = ({navigation}: any) => {
   };
   const goToAllPopularDeals = () => {
     navigation.navigate('PopularDeals');
+  };
+  const goToNotifications = () => {
+    navigation.navigate('Notifications');
   };
 
   const renderProducts = ({item, index}: any) => {
@@ -89,7 +93,9 @@ const Home = ({navigation}: any) => {
             </Text>
             <ChevronDown size={18} color={Colors['light']?.ICON_COLOR} />
           </View>
-          <View
+          <TouchableOpacity
+            activeOpacity={0.9}
+            onPress={goToNotifications}
             style={{
               alignItems: 'center',
               justifyContent: 'center',
@@ -99,7 +105,7 @@ const Home = ({navigation}: any) => {
               backgroundColor: Colors['light']?.DARK_GRAY,
             }}>
             <Bell size={22} color={Colors['light']?.RED} />
-          </View>
+          </TouchableOpacity>
         </View>
       </View>
       <ScrollView

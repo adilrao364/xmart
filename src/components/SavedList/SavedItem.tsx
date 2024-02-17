@@ -1,0 +1,164 @@
+import {
+  Image,
+  Pressable,
+  StyleSheet,
+  Text,
+  ToastAndroid,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import React from 'react';
+import Colors from '../../constants/Colors';
+import {Heart, Star} from 'lucide-react-native';
+
+interface SavedItemProps {
+  item: {
+    id: Number;
+    name: String;
+    imgPath: any;
+    price: any;
+    rating: any;
+    sale: String;
+  };
+  navigation: any;
+}
+
+const SavedItem: React.FC<SavedItemProps> = ({item, navigation}) => {
+  const goToDetails = () => {
+    navigation.navigate('ProductDetails', {
+      productId: item?.id,
+    });
+  };
+  const saveProduct = () => {
+    ToastAndroid.show('Item Saved Successfully', ToastAndroid.LONG);
+  };
+  const addProductIntoCard = () => {
+    ToastAndroid.show('Item Added Into Cart', ToastAndroid.LONG);
+  };
+
+  return (
+    <View
+      style={{
+        flex: 1,
+        borderWidth: 0.5,
+        borderColor: Colors['light']?.DARK_GRAY,
+        margin: 8,
+        borderRadius: 10,
+        padding: 5,
+        position: 'relative',
+      }}>
+      <View
+        style={{
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          position: 'absolute',
+          top: 4,
+          zIndex: 9999,
+          width: '100%',
+          paddingLeft: 5,
+        }}>
+        {item?.sale !== '' ? (
+          <View
+            style={{
+              justifyContent: 'center',
+              alignItems: 'center',
+              backgroundColor: Colors['light']?.RED,
+              borderRadius: 6,
+              paddingHorizontal: 4,
+              paddingVertical: 1,
+            }}>
+            <Text
+              style={{
+                color: Colors['light']?.WHITE,
+                fontWeight: '500',
+                fontSize: 11,
+              }}>
+              {item?.sale} OFF
+            </Text>
+          </View>
+        ) : (
+          <View />
+        )}
+        <Pressable onPress={saveProduct}>
+          <Heart
+            size={20}
+            color={Colors['light']?.PRIMARY}
+            fill={Colors['light']?.PRIMARY}
+          />
+        </Pressable>
+      </View>
+      <TouchableOpacity
+        activeOpacity={0.9}
+        onPress={() => goToDetails()}
+        style={{zIndex: 999}}>
+        <View
+          style={{
+            backgroundColor: Colors['light']?.GRAY,
+            height: 115,
+            justifyContent: 'center',
+            alignItems: 'center',
+            borderRadius: 10,
+            overflow: 'hidden',
+          }}>
+          <Image
+            source={item?.imgPath}
+            style={{height: 100}}
+            resizeMode="contain"
+          />
+        </View>
+
+        <View style={{padding: 5, marginTop: 4}}>
+          <Text
+            style={{
+              fontWeight: '600',
+              fontSize: 15,
+              color: Colors['light']?.TEXT_HEADING,
+            }}
+            numberOfLines={1}>
+            {item?.name}
+          </Text>
+          <View
+            style={{
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              marginTop: 2,
+            }}>
+            <Text
+              style={{
+                fontWeight: '700',
+                fontSize: 16,
+                color: Colors['light']?.PRIMARY,
+              }}>
+              ${item?.price}
+            </Text>
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 3,
+              }}>
+              <Text
+                style={{
+                  fontWeight: '600',
+                  fontSize: 14,
+                  color: Colors['light']?.SECONDRY,
+                }}>
+                {item?.rating}
+              </Text>
+              <Star
+                size={13}
+                fill={Colors['light']?.YELLOW}
+                color={Colors['light']?.YELLOW}
+              />
+            </View>
+          </View>
+        </View>
+      </TouchableOpacity>
+    </View>
+  );
+};
+
+export default SavedItem;
+
+const styles = StyleSheet.create({});

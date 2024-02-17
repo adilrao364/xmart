@@ -7,6 +7,7 @@ export default {
     DARK_GRAY: '#EFF1F3',
     LIGHT_GRAY: '#f9fafb',
     TEXT_HEADING: '#303733',
+    TEXT: 'rgba(0,0,0,.6)',
     RED: '#EA7173',
     YELLOW: '#FFA902',
     ICON_COLOR: 'rgba(0,0,0,.4)',

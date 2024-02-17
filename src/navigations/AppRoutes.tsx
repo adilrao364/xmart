@@ -5,6 +5,7 @@ import TabRoutes from './TabRoutes';
 import AllCategories from '../screens/categories/AllCategories';
 import PopularDeals from '../screens/products/PopularDeals';
 import ProductDetails from '../screens/products/ProductDetails';
+import Notifications from '../screens/Notifications';
 
 const Stack = createNativeStackNavigator();
 
@@ -43,6 +44,7 @@ const AppRoutes = () => {
         component={ProductDetails}
         options={{headerShown: false}}
       />
+      <Stack.Screen name="Notifications" component={Notifications} />
     </Stack.Navigator>
   );
 };
