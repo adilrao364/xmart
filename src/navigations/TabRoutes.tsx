@@ -2,13 +2,8 @@ import {Image, StyleSheet, Text, View, useColorScheme} from 'react-native';
 import React from 'react';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import Home from '../screens/Home';
-import {
-  Heart,
-  Home as HomeIcon,
-  LayoutDashboard,
-  UserRound,
-} from 'lucide-react-native';
-import Dashboard from '../screens/Dashboard';
+import {Heart, Home as HomeIcon, Search, UserRound} from 'lucide-react-native';
+import SearchProducts from '../screens/SearchProducts';
 import CartList from '../screens/CartList';
 import SavedList from '../screens/SavedList';
 import Profile from '../screens/Profile';
@@ -41,11 +36,12 @@ const TabRoutes = () => {
         }}
       />
       <Tab.Screen
-        name="Dashboard"
-        component={Dashboard}
+        name="SearchProducts"
+        component={SearchProducts}
         options={{
+          headerShown: false,
           tabBarIcon: ({focused}) => {
-            return <CustomTab IconName={LayoutDashboard} focused={focused} />;
+            return <CustomTab IconName={Search} focused={focused} />;
           },
         }}
       />
@@ -99,6 +95,7 @@ const TabRoutes = () => {
         name="SavedList"
         component={SavedList}
         options={{
+          title: 'Saved Products',
           tabBarIcon: ({focused}) => {
             return <CustomTab IconName={Heart} focused={focused} />;
           },
@@ -108,6 +105,7 @@ const TabRoutes = () => {
         name="Profile"
         component={Profile}
         options={{
+          headerShown: false,
           tabBarIcon: ({focused}) => {
             return <CustomTab IconName={UserRound} focused={focused} />;
           },

@@ -6,6 +6,7 @@ export const products = [
     price: 59.9,
     rating: 4.9,
     sale: '15%',
+    category: 'Groceries',
   },
   {
     id: 2,
@@ -14,6 +15,7 @@ export const products = [
     price: 25.0,
     rating: 4.8,
     sale: '',
+    category: 'Groceries',
   },
   {
     id: 3,
@@ -22,6 +24,7 @@ export const products = [
     price: 99.9,
     rating: 4.8,
     sale: '20%',
+    category: 'Wood',
   },
   {
     id: 4,
@@ -30,6 +33,7 @@ export const products = [
     price: 10.9,
     rating: 4.9,
     sale: '5%',
+    category: 'Groceries',
   },
   {
     id: 5,
@@ -38,6 +42,7 @@ export const products = [
     price: 85.5,
     rating: 4.7,
     sale: '',
+    category: 'Electronics',
   },
 
   {
@@ -47,6 +52,7 @@ export const products = [
     price: 69.9,
     rating: 4.8,
     sale: '',
+    category: 'Drinks',
   },
   {
     id: 7,
@@ -55,6 +61,7 @@ export const products = [
     price: 15.9,
     rating: 4.9,
     sale: '',
+    category: 'Groceries',
   },
 
   {
@@ -64,6 +71,7 @@ export const products = [
     price: 115.9,
     rating: 4.9,
     sale: '12%',
+    category: 'Electronics',
   },
   {
     id: 9,
@@ -72,6 +80,7 @@ export const products = [
     price: 60.5,
     rating: 4.7,
     sale: '',
+    category: 'Toys',
   },
   {
     id: 10,
@@ -80,6 +89,7 @@ export const products = [
     price: 75.9,
     rating: 4.9,
     sale: '',
+    category: 'Electronics',
   },
   {
     id: 11,
@@ -88,5 +98,6 @@ export const products = [
     price: 20.9,
     rating: 4.8,
     sale: '',
+    category: 'Drinks',
   },
 ];

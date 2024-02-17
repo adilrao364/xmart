@@ -9,7 +9,7 @@ import {
   TouchableOpacity,
   ScrollView,
 } from 'react-native';
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import Colors from '../../constants/Colors';
 import {
   ArrowLeft,
@@ -25,13 +25,31 @@ import {
   Star,
 } from 'lucide-react-native';
 import {moreItems} from '../../data/beauty';
+import {products} from '../../data/products';
 
 const {width} = Dimensions.get('window');
+
+interface Product {
+  id: Number;
+  name: String;
+  imgPath: any;
+  price: any;
+  rating: any;
+  sale: String;
+  category: String;
+}
 
 const ProductDetails = ({navigation, route}: any) => {
   const {productId} = route.params;
   const [showMore, setShowMore] = useState<Boolean>(false);
+  const [product, setProduct] = useState<Product>();
 
+  useEffect(() => {
+    const response = products?.find(item => item?.id === productId);
+    setProduct(response);
+  }, [productId]);
+
+  console.log(productId, product);
   const goBack = () => {
     navigation.goBack();
   };
@@ -106,7 +124,7 @@ const ProductDetails = ({navigation, route}: any) => {
               alignItems: 'center',
             }}>
             <Image
-              source={require('../../assets/1.png')}
+              source={product?.imgPath}
               style={{height: 200, width: 200, resizeMode: 'contain'}}
             />
           </View>
@@ -126,7 +144,7 @@ const ProductDetails = ({navigation, route}: any) => {
                 fontSize: 13,
                 color: Colors['light']?.TEXT_HEADING,
               }}>
-              Groceries
+              {product?.category}
             </Text>
             <View
               style={{
@@ -166,7 +184,7 @@ const ProductDetails = ({navigation, route}: any) => {
                 fontSize: 18,
                 color: Colors['light']?.TEXT_HEADING,
               }}>
-              Dry Fruites
+              {product?.name}
             </Text>
             <View
               style={{
@@ -193,7 +211,7 @@ const ProductDetails = ({navigation, route}: any) => {
                   fontSize: 14,
                   color: Colors['light']?.TEXT_HEADING,
                 }}>
-                4.7 (364)
+                {product?.rating} (364)
               </Text>
             </View>
           </View>
@@ -236,7 +254,7 @@ const ProductDetails = ({navigation, route}: any) => {
                   fontSize: 14,
                   color: Colors['light']?.TEXT_HEADING,
                 }}>
-                25 Items Available
+                {Number(product?.id) * 3} Items Available
               </Text>
             </View>
           </View>
@@ -443,7 +461,7 @@ const ProductDetails = ({navigation, route}: any) => {
                 fontSize: 19,
                 color: Colors['light']?.WHITE,
               }}>
-              $12.00
+              ${product?.price}
             </Text>
           </View>
           <TouchableOpacity

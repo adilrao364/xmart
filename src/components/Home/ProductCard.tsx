@@ -24,15 +24,15 @@ interface ProductCardProps {
 }
 
 const ProductCard: React.FC<ProductCardProps> = ({item, navigation}) => {
-  const goToDetails = (productId: Number) => {
+  const goToDetails = () => {
     navigation.navigate('ProductDetails', {
-      productId,
+      productId: item?.id,
     });
   };
-  const saveProduct = (productId: Number) => {
+  const saveProduct = () => {
     ToastAndroid.show('Item Saved Successfully', ToastAndroid.LONG);
   };
-  const addProductIntoCard = (productId: Number) => {
+  const addProductIntoCard = () => {
     ToastAndroid.show('Item Added Into Cart', ToastAndroid.LONG);
   };
 
@@ -79,11 +79,14 @@ const ProductCard: React.FC<ProductCardProps> = ({item, navigation}) => {
         ) : (
           <View />
         )}
-        <Pressable onPress={() => saveProduct(item?.id)}>
+        <Pressable onPress={saveProduct}>
           <Heart size={20} color={Colors['light']?.PRIMARY} />
         </Pressable>
       </View>
-      <Pressable onPress={() => goToDetails(item?.id)}>
+      <TouchableOpacity
+        activeOpacity={0.9}
+        onPress={() => goToDetails()}
+        style={{zIndex: 999}}>
         <View
           style={{
             backgroundColor: Colors['light']?.GRAY,
@@ -91,6 +94,7 @@ const ProductCard: React.FC<ProductCardProps> = ({item, navigation}) => {
             justifyContent: 'center',
             alignItems: 'center',
             borderRadius: 10,
+            overflow: 'hidden',
           }}>
           <Image
             source={item?.imgPath}
@@ -98,61 +102,59 @@ const ProductCard: React.FC<ProductCardProps> = ({item, navigation}) => {
             resizeMode="contain"
           />
         </View>
-      </Pressable>
+      </TouchableOpacity>
 
       <View style={{padding: 5, marginTop: 4}}>
-        <Pressable onPress={() => goToDetails(item?.id)}>
-          <>
+        <Pressable onPress={() => goToDetails()}>
+          <Text
+            style={{
+              fontWeight: '600',
+              fontSize: 15,
+              color: Colors['light']?.TEXT_HEADING,
+            }}
+            numberOfLines={1}>
+            {item?.name}
+          </Text>
+          <View
+            style={{
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              marginTop: 2,
+            }}>
             <Text
               style={{
-                fontWeight: '600',
-                fontSize: 15,
-                color: Colors['light']?.TEXT_HEADING,
-              }}
-              numberOfLines={1}>
-              {item?.name}
+                fontWeight: '700',
+                fontSize: 16,
+                color: Colors['light']?.PRIMARY,
+              }}>
+              ${item?.price}
             </Text>
             <View
               style={{
                 flexDirection: 'row',
-                justifyContent: 'space-between',
                 alignItems: 'center',
-                marginTop: 2,
+                gap: 3,
               }}>
               <Text
                 style={{
-                  fontWeight: '700',
-                  fontSize: 16,
-                  color: Colors['light']?.PRIMARY,
+                  fontWeight: '600',
+                  fontSize: 14,
+                  color: Colors['light']?.SECONDRY,
                 }}>
-                ${item?.price}
+                {item?.rating}
               </Text>
-              <View
-                style={{
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  gap: 3,
-                }}>
-                <Text
-                  style={{
-                    fontWeight: '600',
-                    fontSize: 14,
-                    color: Colors['light']?.SECONDRY,
-                  }}>
-                  {item?.rating}
-                </Text>
-                <Star
-                  size={13}
-                  fill={Colors['light']?.YELLOW}
-                  color={Colors['light']?.YELLOW}
-                />
-              </View>
+              <Star
+                size={13}
+                fill={Colors['light']?.YELLOW}
+                color={Colors['light']?.YELLOW}
+              />
             </View>
-          </>
+          </View>
         </Pressable>
         <TouchableOpacity
           activeOpacity={0.8}
-          onPress={() => addProductIntoCard(item?.id)}
+          onPress={addProductIntoCard}
           style={{
             borderWidth: 0.7,
             borderColor: Colors['light']?.SECONDRY,
