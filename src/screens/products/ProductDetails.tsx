@@ -9,7 +9,7 @@ import {
   TouchableOpacity,
   ScrollView,
 } from 'react-native';
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import Colors from '../../constants/Colors';
 import {
   ArrowLeft,
@@ -24,10 +24,10 @@ import {
   ShoppingBasket,
   Star,
 } from 'lucide-react-native';
-import {moreItems} from '../../data/beauty';
-import {products} from '../../data/products';
+import { moreItems } from '../../data/beauty';
+import { products } from '../../data/products';
 
-const {width} = Dimensions.get('window');
+const { width } = Dimensions.get('window');
 
 interface Product {
   id: Number;
@@ -39,8 +39,8 @@ interface Product {
   category: String;
 }
 
-const ProductDetails = ({navigation, route}: any) => {
-  const {productId} = route.params;
+const ProductDetails = ({ navigation, route }: any) => {
+  const { productId } = route.params;
   const [showMore, setShowMore] = useState<Boolean>(false);
   const [product, setProduct] = useState<Product>();
 
@@ -59,7 +59,7 @@ const ProductDetails = ({navigation, route}: any) => {
   };
 
   return (
-    <SafeAreaView style={{flex: 1, backgroundColor: '#fff'}}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: '#fff' }}>
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{
@@ -90,7 +90,7 @@ const ProductDetails = ({navigation, route}: any) => {
               }}>
               <ArrowLeft size={22} color={Colors['light']?.BLACK} />
             </TouchableOpacity>
-            <View style={{flexDirection: 'row', alignItems: 'center', gap: 20}}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 20 }}>
               <View
                 style={{
                   height: 40,
@@ -125,11 +125,11 @@ const ProductDetails = ({navigation, route}: any) => {
             }}>
             <Image
               source={product?.imgPath}
-              style={{height: 200, width: 200, resizeMode: 'contain'}}
+              style={{ height: 200, width: 200, resizeMode: 'contain' }}
             />
           </View>
         </View>
-        <View style={{marginTop: 12}}>
+        <View style={{ marginTop: 12 }}>
           {/* ==== */}
           <View
             style={{
@@ -177,7 +177,7 @@ const ProductDetails = ({navigation, route}: any) => {
           </View>
 
           {/* ==== */}
-          <View style={{marginTop: 5, paddingHorizontal: 15}}>
+          <View style={{ marginTop: 5, paddingHorizontal: 15 }}>
             <Text
               style={{
                 fontWeight: '700',
@@ -194,10 +194,11 @@ const ProductDetails = ({navigation, route}: any) => {
                 marginTop: 5,
               }}>
               <View
-                style={{flexDirection: 'row', alignItems: 'center', gap: 2}}>
+                style={{ flexDirection: 'row', alignItems: 'center', gap: 2 }}>
                 {[1, 2, 3, 4, 5]?.map(item => {
                   return (
                     <Star
+                      key={item}
                       size={16}
                       color={Colors['light']?.SECONDRY}
                       fill={Colors['light']?.SECONDRY}
@@ -260,7 +261,7 @@ const ProductDetails = ({navigation, route}: any) => {
           </View>
 
           {/* ==== */}
-          <View style={{marginTop: 15, paddingHorizontal: 15}}>
+          <View style={{ marginTop: 15, paddingHorizontal: 15 }}>
             <Text
               style={{
                 fontWeight: '600',
@@ -312,7 +313,7 @@ const ProductDetails = ({navigation, route}: any) => {
               justifyContent: 'space-between',
               paddingHorizontal: 15,
             }}>
-            <View style={{flexDirection: 'row', alignItems: 'center', gap: 12}}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
               <Image
                 source={require('../../assets/myProfile.png')}
                 style={{
@@ -342,7 +343,7 @@ const ProductDetails = ({navigation, route}: any) => {
                 </Text>
               </View>
             </View>
-            <View style={{flexDirection: 'row', alignItems: 'center', gap: 10}}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
               <View
                 style={{
                   height: 50,
@@ -382,7 +383,7 @@ const ProductDetails = ({navigation, route}: any) => {
           />
 
           {/* ==== */}
-          <View style={{marginTop: 20, paddingHorizontal: 15}}>
+          <View style={{ marginTop: 20, paddingHorizontal: 15 }}>
             <Text
               style={{
                 fontWeight: '600',
@@ -415,7 +416,7 @@ const ProductDetails = ({navigation, route}: any) => {
                     }}>
                     <Image
                       source={item?.imgPath}
-                      style={{height: 55, width: 55}}
+                      style={{ height: 55, width: 55 }}
                       resizeMode="contain"
                     />
                   </View>

@@ -11,7 +11,9 @@ const Stack = createNativeStackNavigator();
 
 const AppRoutes = () => {
   return (
-    <Stack.Navigator>
+    <Stack.Navigator screenOptions={{
+      headerBackTitleVisible:false
+    }}>
       {/* Main Routes */}
       <Stack.Screen
         name="GetStarted"
