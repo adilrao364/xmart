@@ -1,22 +1,22 @@
 import React from 'react';
-import {NavigationContainer} from '@react-navigation/native';
+import { NavigationContainer } from '@react-navigation/native';
 import {
   SafeAreaView,
   StatusBar,
-  StyleSheet,
-  useColorScheme,
-  View,
+  Platform,
+  LogBox,
 } from 'react-native';
 import AppRoutes from './src/navigations/AppRoutes';
 import Colors from './src/constants/Colors';
 
 function App(): React.JSX.Element {
-  const isDarkMode = useColorScheme() === 'dark';
+  const isAndroid = Platform.OS === 'android';
+  LogBox.ignoreAllLogs()
 
   return (
-    <SafeAreaView style={{flex: 1}}>
+    <SafeAreaView style={{ flex: 1 }}>
       <StatusBar
-        barStyle={'light-content'}
+        barStyle={isAndroid ? 'light-content' : 'dark-content'}
         backgroundColor={Colors['light']?.PRIMARY}
       />
       <NavigationContainer>
